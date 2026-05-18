@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio de Condicionales</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Calculadora de Impuestos</h1>
+        
+        <div class="campo">
+            <label>Nombre del Colaborador:</label>
+            <input type="text" id="inputNombre" placeholder="Escribe el nombre aquí">
+        </div>
+        
+        <div class="campo">
+            <label>Sueldo mensual (S/):</label>
+            <input type="number" id="inputSueldo" placeholder="Ejemplo: 2500">
+        </div>
+        
+        <button onclick="calcularImpuesto()">Calcular Resultados</button>
+
+        <h2>Resultados en Tabla</h2>
+        
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Empleado</th>
+                    <th>Sueldo Mensual</th>
+                    <th>Impuesto</th>
+                    <th>Estado Tributario</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="txtNombre">-</td>
+                    <td id="txtSueldo">-</td>
+                    <td id="txtImpuesto">-</td>
+                    <td id="txtEstado">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function calcularImpuesto() {
+            // guardamos lo que se escribio en los inputs
+            var nombre = document.getElementById("inputNombre").value;
+            var sueldo = document.getElementById("inputSueldo").value;
+
+            // convertimos el sueldo a decimal
+            sueldo = parseFloat(sueldo);
+
+            // para guardar los resultados del cálculo
+            var impuestoCalculado = 0;
+            var estado = "";
+
+            //  sentencias condicionales
+            if (sueldo <= 1500) {
+                impuestoCalculado = sueldo * 0.00; // 0%
+                estado = "Exonerado";
+            } 
+            else if (sueldo <= 3000) {
+                impuestoCalculado = sueldo * 0.05; // 5%
+                estado = "Impuesto bajo";
+            } 
+            else if (sueldo <= 5000) {
+                impuestoCalculado = sueldo * 0.10; // 10%
+                estado = "Impuesto medio";
+            } 
+            else if (sueldo <= 8000) {
+                impuestoCalculado = sueldo * 0.15; // 15%
+                estado = "Impuesto alto";
+            } 
+            else {
+                impuestoCalculado = sueldo * 0.20; // 20% (Más de 8000)
+                estado = "Impuesto muy alto";
+            }
+
+            // mostramos los resultados 
+            document.getElementById("txtNombre").innerText = nombre;
+            document.getElementById("txtSueldo").innerText = "S/ " + sueldo;
+            document.getElementById("txtImpuesto").innerText = "S/ " + impuestoCalculado;
+            document.getElementById("txtEstado").innerText = estado;
+        }
+    </script>
+
+</body>
+</html>
